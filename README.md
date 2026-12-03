@@ -1,6 +1,5 @@
-<<<<<<< HEAD
+HEAD
 # Practical-Assignment-Objective
-=======
 
 
 # Smart Task Scheduler Using Four Algorithmic Approaches
