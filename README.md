@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 ﻿# Smart Knapsack Solver
+=======
+HEAD
+# Practical-Assignment-Objective
+>>>>>>> 33a796315624662c8c56390d44a066d8dbd81f44
 
 ## Project Description
 This project demonstrates the Knapsack Problem using four different algorithmic approaches.
