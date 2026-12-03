@@ -1,246 +1,357 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Smart Task Scheduler - Compare four algorithms for scheduling daily tasks.">
-    <title>Smart Task Scheduler | Algorithm Explorer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Knapsack Solver | Algorithm Explorer</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #ffffff; --ink: #172033; --muted: #64748b;
+      --primary: #4f46e5; --primary-dark: #3730a3; --line: #e2e8f0;
+      --green: #15803d; --red: #b91c1c; --shadow: 0 12px 35px rgba(15,23,42,.07);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .hero { color: white; background: radial-gradient(circle at 85% 15%, #818cf8 0, transparent 28%), linear-gradient(120deg,#111827,#312e81 70%,#4338ca); padding: 54px 22px 48px; }
+    .wrap { max-width: 1120px; margin: auto; }
+    .eyebrow { display:inline-block; padding:6px 11px; border:1px solid #ffffff55; border-radius:99px; color:#e0e7ff; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { font-size: clamp(2rem,5vw,3.5rem); line-height:1.08; margin:18px 0 12px; letter-spacing:-.04em; }
+    .hero p { max-width:720px; color:#e0e7ff; margin:0; font-size:1.05rem; }
+    main { padding: 28px 20px 60px; }
+    .intro-grid { display:grid; grid-template-columns: 1.4fr 1fr; gap:18px; margin-top:-2px; }
+    .panel, .card { background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+    .panel { padding:22px; }
+    h2 { margin:0 0 10px; font-size:1.25rem; }
+    h3 { margin:0 0 8px; font-size:1rem; }
+    p { margin:7px 0; color:var(--muted); }
+    .mini-list { padding-left:20px; margin:8px 0 0; color:var(--muted); }
+    .mini-list li { margin:4px 0; }
+    .workspace { display:grid; grid-template-columns: 350px 1fr; gap:20px; margin-top:22px; align-items:start; }
+    .form-panel { padding:22px; position:sticky; top:16px; }
+    label { display:block; font-weight:650; font-size:.9rem; margin:13px 0 6px; }
+    input { width:100%; padding:11px 12px; border:1px solid #cbd5e1; border-radius:10px; font:inherit; color:var(--ink); background:white; }
+    input:focus { outline:3px solid #c7d2fe; border-color:var(--primary); }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .item-entry { display:grid; grid-template-columns:1fr 1fr 34px; gap:8px; align-items:end; margin:9px 0; }
+    .item-entry label { font-size:.78rem; margin:0 0 4px; color:var(--muted); }
+    .item-entry input { padding:9px; }
+    .remove { height:40px; border:0; border-radius:9px; background:#fee2e2; color:#991b1b; cursor:pointer; font-size:1.1rem; }
+    button { border:0; border-radius:11px; padding:11px 15px; font:inherit; font-weight:700; cursor:pointer; transition:.15s; }
+    button:hover { transform:translateY(-1px); }
+    .primary { background:var(--primary); color:white; width:100%; margin-top:14px; }
+    .primary:hover { background:var(--primary-dark); }
+    .secondary { background:#eef2ff; color:#3730a3; }
+    .small { padding:8px 11px; font-size:.88rem; }
+    .notice { min-height:22px; margin-top:10px; font-size:.88rem; color:var(--red); }
+    .results { min-width:0; }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .tab { background:#e8eaf5; color:#475569; padding:12px 8px; border:1px solid transparent; }
+    .tab.active { background:#fff; color:var(--primary-dark); border-color:#a5b4fc; box-shadow:0 4px 14px #4f46e51a; }
+    .result-card { padding:22px; }
+    .result-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+    .tag { background:#eef2ff; color:#4338ca; border-radius:99px; padding:5px 10px; font-size:.78rem; font-weight:700; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+    .metric { background:#f8fafc; border:1px solid var(--line); border-radius:13px; padding:13px; }
+    .metric span { display:block; color:var(--muted); font-size:.78rem; }
+    .metric strong { display:block; font-size:1.3rem; margin-top:3px; }
+    .section { border-top:1px solid var(--line); padding-top:17px; margin-top:17px; }
+    .steps { padding-left:22px; color:var(--muted); }
+    .steps li { margin:7px 0; }
+    table { border-collapse:collapse; width:100%; margin-top:9px; font-size:.9rem; }
+    th,td { text-align:left; padding:10px 9px; border-bottom:1px solid var(--line); }
+    th { color:#475569; background:#f8fafc; }
+    .complexity { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .complexity div { background:#f8fafc; border-radius:11px; padding:12px; }
+    .complexity small { display:block; color:var(--muted); }
+    .empty { padding:38px 20px; text-align:center; color:var(--muted); border:1px dashed #cbd5e1; border-radius:14px; }
+    .compare { margin-top:20px; padding:20px; }
+    .compare-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .compare-item { background:#f8fafc; border:1px solid var(--line); padding:12px; border-radius:12px; }
+    .compare-item b { display:block; font-size:.86rem; }
+    .compare-item span { color:var(--muted); font-size:.82rem; }
+    footer { text-align:center; padding:25px; color:var(--muted); font-size:.85rem; }
+    @media(max-width:850px) { .intro-grid,.workspace { grid-template-columns:1fr; } .form-panel { position:static; } }
+    @media(max-width:560px) { .tabs { grid-template-columns:repeat(2,1fr); } .metrics,.compare-grid { grid-template-columns:1fr 1fr; } .field-row { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">DAA mini project · Algorithm Explorer</span>
+    <h1>Smart Knapsack Solver</h1>
+    <p>Choose items for a limited-capacity bag and compare four algorithmic approaches to the same real-world optimization problem.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro-grid">
+    <div class="panel">
+      <h2>What is the problem?</h2>
+      <p>You have a bag with a fixed weight capacity and a collection of items. Every item has a weight and a value. Your goal is to select items with the highest total value without going over the bag capacity.</p>
+      <h3 style="margin-top:15px">Why does it matter?</h3>
+      <p>The same idea is used when loading delivery vehicles, choosing limited supplies for a trip, allocating a budget, or selecting work under limited resources.</p>
+    </div>
+    <div class="panel">
+      <h2>What will this app compute?</h2>
+      <ul class="mini-list">
+        <li>The selected items for each algorithm.</li>
+        <li>Total weight and total value.</li>
+        <li>A plain-English explanation of the steps.</li>
+        <li>Time and space complexity for comparison.</li>
+      </ul>
+      <p style="margin-top:13px"><strong>Model:</strong> 0/1 Knapsack — each item can be selected once or not selected.</p>
+    </div>
+  </section>
 
-    <header class="hero">
-        <div class="brand">ALGORITHM EXPLORER</div>
-        <h1>Smart Task Scheduler</h1>
-        <p>Plan smarter. Prioritize better. Compare algorithms.</p>
-    </header>
+  <section class="workspace">
+    <aside class="panel form-panel">
+      <h2>Enter your items</h2>
+      <p>Use positive whole numbers for weights, values and capacity.</p>
+      <label for="capacity">Bag capacity (kg)</label>
+      <input id="capacity" type="number" min="1" step="1" value="20" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:19px">
+        <h3 style="margin:0">Items</h3>
+        <button class="secondary small" id="addItem" type="button">+ Add item</button>
+      </div>
+      <div id="items">
+        <div class="item-entry">
+          <div><label>Item name</label><input class="item-name" value="Tent" maxlength="24"></div>
+          <div><label>Weight / Value</label><input class="item-weight" type="number" min="1" step="1" value="5" aria-label="Tent weight"><input class="item-value" style="margin-top:5px" type="number" min="1" step="1" value="30" aria-label="Tent value"></div>
+          <button class="remove" type="button" title="Remove item" aria-label="Remove item">×</button>
+        </div>
+        <div class="item-entry">
+          <div><label>Item name</label><input class="item-name" value="Food" maxlength="24"></div>
+          <div><label>Weight / Value</label><input class="item-weight" type="number" min="1" step="1" value="10" aria-label="Food weight"><input class="item-value" style="margin-top:5px" type="number" min="1" step="1" value="40" aria-label="Food value"></div>
+          <button class="remove" type="button" title="Remove item" aria-label="Remove item">×</button>
+        </div>
+        <div class="item-entry">
+          <div><label>Item name</label><input class="item-name" value="First-aid kit" maxlength="24"></div>
+          <div><label>Weight / Value</label><input class="item-weight" type="number" min="1" step="1" value="4" aria-label="First-aid kit weight"><input class="item-value" style="margin-top:5px" type="number" min="1" step="1" value="20" aria-label="First-aid kit value"></div>
+          <button class="remove" type="button" title="Remove item" aria-label="Remove item">×</button>
+        </div>
+        <div class="item-entry">
+          <div><label>Item name</label><input class="item-name" value="Jacket" maxlength="24"></div>
+          <div><label>Weight / Value</label><input class="item-weight" type="number" min="1" step="1" value="6" aria-label="Jacket weight"><input class="item-value" style="margin-top:5px" type="number" min="1" step="1" value="35" aria-label="Jacket value"></div>
+          <button class="remove" type="button" title="Remove item" aria-label="Remove item">×</button>
+        </div>
+      </div>
+      <p style="font-size:.76rem">In each item row, the first number is weight (kg) and the second is value (points).</p>
+      <button class="primary" id="solve" type="button">Solve with all 4 algorithms</button>
+      <div class="notice" id="message" role="alert"></div>
+    </aside>
 
-    <main class="container">
+    <section class="results">
+      <div class="tabs" role="tablist" aria-label="Algorithm choices">
+        <button class="tab active" data-algo="brute" role="tab" aria-selected="true">Brute Force</button>
+        <button class="tab" data-algo="greedy" role="tab" aria-selected="false">Greedy</button>
+        <button class="tab" data-algo="dp" role="tab" aria-selected="false">Dynamic Programming</button>
+        <button class="tab" data-algo="backtracking" role="tab" aria-selected="false">Backtracking</button>
+      </div>
+      <div class="panel result-card" id="result">
+        <div class="empty">Enter your items and click <strong>Solve with all 4 algorithms</strong> to see the results.</div>
+      </div>
+    </section>
+  </section>
 
-        <!-- Project Introduction -->
-        <section class="card intro">
-            <span class="tag">REAL-WORLD PROBLEM</span>
-            <h2>What is Smart Task Scheduler?</h2>
-            <p>
-                People have many tasks but limited time.
-                This application helps users schedule their daily
-                tasks based on deadlines and priority scores.
-            </p>
-            <p>
-                It compares four algorithmic approaches to find
-                a schedule that maximizes the total priority score.
-            </p>
-            <div class="objective">
-                <strong>Objective:</strong>
-                Complete as many valuable tasks as possible
-                without missing their deadlines.
-            </div>
-        </section>
+  <section class="panel compare" id="comparison" hidden>
+    <h2>Compare all four approaches</h2>
+    <p>All algorithms receive exactly the same input. Greedy may produce a lower value because it makes a local choice at each step.</p>
+    <div class="compare-grid" id="compareGrid"></div>
+  </section>
+</main>
+<footer>Smart Knapsack Solver · Designed for learning algorithm design and analysis</footer>
+<script>
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  let current = 'brute';
+  let lastResults = null;
+  let lastInput = null;
 
-        <!-- Task Input -->
-        <section class="card">
-            <h2>01. Add Your Tasks</h2>
-            <p class="section-desc">
-                Enter the task name, deadline and priority.
-                Priority must be between 1 and 10.
-            </p>
+  const descriptions = {
+    brute: {
+      title: 'Brute Force',
+      time: 'O(2ⁿ)', space: 'O(n)',
+      steps: [
+        'List every possible combination of items: each item is either included or excluded.',
+        'Calculate the total weight and total value for each combination.',
+        'Ignore combinations whose total weight is greater than the bag capacity.',
+        'Among the remaining combinations, choose the one with the highest value.'
+      ],
+      note: 'It guarantees the best answer because it checks every possible selection, but it becomes slow as the number of items grows.'
+    },
+    greedy: {
+      title: 'Greedy',
+      time: 'O(n log n)', space: 'O(n)',
+      steps: [
+        'Calculate each item’s value-to-weight ratio (value ÷ weight).',
+        'Sort items from the highest ratio to the lowest ratio.',
+        'Go through the sorted list and add an item if it still fits in the bag.',
+        'Stop after checking all items. This is a fast heuristic, not a guaranteed optimal solution for 0/1 Knapsack.'
+      ],
+      note: 'Greedy makes the locally best choice first. It is fast, but for 0/1 Knapsack it can miss the globally best combination.'
+    },
+    dp: {
+      title: 'Dynamic Programming',
+      time: 'O(n × W)', space: 'O(n × W)',
+      steps: [
+        'Create a table where each row represents how many items are available and each column represents a bag capacity.',
+        'For each item, compare two choices: leave it out, or include it if it fits.',
+        'Store the larger value in the table so earlier calculations can be reused.',
+        'Trace backwards through the table to identify which items form the best selection.'
+      ],
+      note: 'Dynamic Programming finds an optimal answer by solving and storing smaller subproblems. Its table size depends on the numeric capacity W.'
+    },
+    backtracking: {
+      title: 'Backtracking',
+      time: 'O(2ⁿ) worst case', space: 'O(n)',
+      steps: [
+        'Start with no items selected and process items one by one.',
+        'For each item, explore two branches: include it or exclude it.',
+        'If including an item makes the weight exceed capacity, stop exploring that branch.',
+        'Keep track of the highest-value valid selection found.'
+      ],
+      note: 'Backtracking explores a decision tree and prunes branches that cannot be valid. In the worst case it may still examine exponentially many choices.'
+    }
+  };
 
-            <form id="taskForm">
-                <div class="form-grid">
-                    <div class="field">
-                        <label for="taskName">Task Name</label>
-                        <input
-                            type="text"
-                            id="taskName"
-                            placeholder="e.g. Complete assignment"
-                            maxlength="50"
-                            required
-                        >
-                    </div>
+  function addItem(name='', weight='', value='') {
+    const row = document.createElement('div');
+    row.className = 'item-entry';
+    row.innerHTML = `<div><label>Item name</label><input class="item-name" maxlength="24" placeholder="e.g. Water" value=""></div>
+      <div><label>Weight / Value</label><input class="item-weight" type="number" min="1" step="1" placeholder="kg" aria-label="Item weight"><input class="item-value" style="margin-top:5px" type="number" min="1" step="1" placeholder="points" aria-label="Item value"></div>
+      <button class="remove" type="button" title="Remove item" aria-label="Remove item">×</button>`;
+    $('.item-name', row).value = name;
+    $('.item-weight', row).value = weight;
+    $('.item-value', row).value = value;
+    $('#items').appendChild(row);
+  }
+  $('#addItem').addEventListener('click', () => {
+    if ($$('.item-entry').length >= 18) { $('#message').textContent = 'You can add a maximum of 18 items for this demo.'; return; }
+    addItem();
+  });
+  $('#items').addEventListener('click', e => {
+    if (e.target.classList.contains('remove')) {
+      if ($$('.item-entry').length <= 1) { $('#message').textContent = 'At least one item is required.'; return; }
+      e.target.closest('.item-entry').remove();
+      $('#message').textContent = '';
+    }
+  });
 
-                    <div class="field">
-                        <label for="deadline">Deadline (Day)</label>
-                        <input
-                            type="number"
-                            id="deadline"
-                            placeholder="e.g. 2"
-                            min="1"
-                            step="1"
-                            required
-                        >
-                    </div>
+  function readInput() {
+    const cap = Number($('#capacity').value);
+    if (!Number.isSafeInteger(cap) || cap <= 0 || cap > 10000) throw Error('Capacity must be a whole number between 1 and 10,000.');
+    const rows = $$('.item-entry');
+    if (!rows.length) throw Error('Please add at least one item.');
+    if (rows.length > 18) throw Error('Please use 18 items or fewer so every algorithm can finish quickly.');
+    const items = rows.map((r, i) => {
+      const name = $('.item-name', r).value.trim();
+      const weight = Number($('.item-weight', r).value);
+      const value = Number($('.item-value', r).value);
+      if (!name) throw Error(`Please enter a name for item ${i+1}.`);
+      if (!Number.isSafeInteger(weight) || weight <= 0 || weight > 10000) throw Error(`Weight for "${name}" must be a positive whole number.`);
+      if (!Number.isSafeInteger(value) || value <= 0 || value > 1000000) throw Error(`Value for "${name}" must be a positive whole number.`);
+      return { name, weight, value, index:i, ratio:value/weight };
+    });
+    return { capacity:cap, items };
+  }
 
-                    <div class="field">
-                        <label for="priority">Priority (1–10)</label>
-                        <input
-                            type="number"
-                            id="priority"
-                            placeholder="e.g. 8"
-                            min="1"
-                            max="10"
-                            step="1"
-                            required
-                        >
-                    </div>
-                </div>
+  function pack(indices, items) {
+    const selected = indices.map(i => items[i]);
+    return { indices, selected, weight:selected.reduce((s,x)=>s+x.weight,0), value:selected.reduce((s,x)=>s+x.value,0) };
+  }
+  function bruteForce(items, cap) {
+    let best = {indices:[], weight:0, value:0};
+    const n=items.length;
+    for(let mask=0; mask<(1<<n); mask++) {
+      let w=0,v=0,ids=[];
+      for(let i=0;i<n;i++) if(mask & (1<<i)) { w+=items[i].weight; v+=items[i].value; ids.push(i); }
+      if(w<=cap && v>best.value) best={indices:ids,weight:w,value:v};
+    }
+    return best;
+  }
+  function greedy(items, cap) {
+    const sorted=[...items].sort((a,b)=>b.ratio-a.ratio || b.value-a.value);
+    let w=0,v=0,ids=[];
+    for(const item of sorted) if(w+item.weight<=cap) { w+=item.weight; v+=item.value; ids.push(item.index); }
+    return {indices:ids,weight:w,value:v};
+  }
+  function dynamicProgramming(items, cap) {
+    const n=items.length;
+    const dp=Array.from({length:n+1},()=>Array(cap+1).fill(0));
+    for(let i=1;i<=n;i++) {
+      const {weight,value}=items[i-1];
+      for(let c=0;c<=cap;c++) {
+        dp[i][c]=dp[i-1][c];
+        if(weight<=c) dp[i][c]=Math.max(dp[i][c], value+dp[i-1][c-weight]);
+      }
+    }
+    let c=cap, ids=[];
+    for(let i=n;i>0;i--) if(dp[i][c]!==dp[i-1][c]) { ids.push(i-1); c-=items[i-1].weight; }
+    ids.reverse();
+    return pack(ids,items);
+  }
+  function backtracking(items, cap) {
+    let best={indices:[],weight:0,value:0};
+    function visit(i,w,v,ids) {
+      if(w>cap) return;
+      if(v>best.value) best={indices:[...ids],weight:w,value:v};
+      if(i===items.length) return;
+      visit(i+1,w+items[i].weight,v+items[i].value,[...ids,i]);
+      visit(i+1,w,v,ids);
+    }
+    visit(0,0,0,[]);
+    return best;
+  }
 
-                <button type="submit" class="primary-btn">
-                    + Add Task
-                </button>
+  function renderResult(algo) {
+    if(!lastResults) return;
+    current=algo;
+    $$('.tab').forEach(b=>{
+      const active=b.dataset.algo===algo;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-selected',String(active));
+    });
+    const r=lastResults[algo], d=descriptions[algo];
+    const chosen=r.indices.map(i=>lastInput.items[i]);
+    const rows=chosen.length ? chosen.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${x.weight}</td><td>${x.value}</td></tr>`).join('') : '<tr><td colspan="3">No items selected</td></tr>';
+    $('#result').innerHTML=`
+      <div class="result-top"><div><span class="tag">${d.title}</span><h2 style="margin-top:10px">${d.title} result</h2><p>${escapeHtml(d.note)}</p></div><span class="tag">Capacity: ${lastInput.capacity} kg</span></div>
+      <div class="metrics">
+        <div class="metric"><span>Total value</span><strong>${r.value}</strong></div>
+        <div class="metric"><span>Total weight</span><strong>${r.weight} kg</strong></div>
+        <div class="metric"><span>Items selected</span><strong>${r.indices.length} / ${lastInput.items.length}</strong></div>
+      </div>
+      <div class="section"><h3>Selected items</h3><table><thead><tr><th>Item</th><th>Weight (kg)</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="section"><h3>How it works — step by step</h3><ol class="steps">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      <div class="section"><h3>Complexity analysis</h3><div class="complexity"><div><small>Time complexity</small><strong>${d.time}</strong></div><div><small>Space complexity</small><strong>${d.space}</strong></div></div><p style="font-size:.82rem">n = number of items; W = bag capacity. These are theoretical growth rates, not measured execution times.</p></div>`;
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-                <p id="message" class="message" role="status"></p>
-            </form>
-        </section>
-
-        <!-- Task List -->
-        <section class="card">
-            <div class="section-heading">
-                <div>
-                    <h2>02. Your Task List</h2>
-                    <p class="section-desc">Tasks you've entered.</p>
-                </div>
-                <button id="clearBtn" class="danger-btn" type="button">
-                    Clear All
-                </button>
-            </div>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Task Name</th>
-                            <th>Deadline</th>
-                            <th>Priority</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="taskList">
-                        <tr>
-                            <td colspan="4" class="empty">
-                                No tasks added yet.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="task-count" id="taskCount">Total tasks: 0</p>
-        </section>
-
-        <!-- Algorithms -->
-        <section class="card">
-            <h2>03. Choose an Algorithm</h2>
-            <p class="section-desc">
-                Select an algorithm to calculate your best schedule.
-            </p>
-
-            <div class="algorithm-grid">
-                <button class="algorithm-btn" data-algorithm="brute">
-                    <span>01</span>
-                    Brute Force
-                </button>
-
-                <button class="algorithm-btn" data-algorithm="greedy">
-                    <span>02</span>
-                    Greedy
-                </button>
-
-                <button class="algorithm-btn" data-algorithm="dp">
-                    <span>03</span>
-                    Dynamic Programming
-                </button>
-
-                <button class="algorithm-btn" data-algorithm="backtracking">
-                    <span>04</span>
-                    Backtracking
-                </button>
-            </div>
-        </section>
-
-        <!-- Algorithm Results -->
-        <section class="card" id="resultSection">
-            <h2>04. Algorithm Results</h2>
-
-            <div id="result">
-                <div class="empty-result">
-                    <div class="empty-icon">📊</div>
-                    <h3>No Results Yet</h3>
-                    <p>Add tasks and select an algorithm to see results.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Comparison -->
-        <section class="card">
-            <h2>05. Compare All Algorithms</h2>
-            <p class="section-desc">
-                Run all four algorithms and compare their results.
-            </p>
-
-            <button id="compareBtn" class="compare-btn" type="button">
-                Compare All Algorithms
-            </button>
-
-            <div id="comparison">
-                <p class="empty">
-                    Your comparison will appear here.
-                </p>
-            </div>
-        </section>
-
-        <!-- Algorithm Information -->
-        <section class="card">
-            <h2>06. Algorithm Complexity</h2>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Algorithm</th>
-                            <th>Time Complexity</th>
-                            <th>Space Complexity</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Brute Force</td>
-                            <td>O((D+1)ⁿ)</td>
-                            <td>O(n + D)</td>
-                        </tr>
-                        <tr>
-                            <td>Greedy</td>
-                            <td>O(n log n + nD)</td>
-                            <td>O(n + D)</td>
-                        </tr>
-                        <tr>
-                            <td>Dynamic Programming</td>
-                            <td>O(n × 2ⁿ)</td>
-                            <td>O(n × 2ⁿ)</td>
-                        </tr>
-                        <tr>
-                            <td>Backtracking</td>
-                            <td>O((D+1)ⁿ)</td>
-                            <td>O(n + D)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="complexity-note">
-                n = Number of tasks. D = Maximum scheduling day,
-                capped at n. Exhaustive algorithms are intended
-                for small inputs.
-            </p>
-        </section>
-
-    </main>
-
-    <footer>
-        <h3>Smart Task Scheduler</h3>
-        <p>Algorithm Explorer Project | HTML, CSS & JavaScript</p>
-    </footer>
-
-    <script src="script.js"></script>
+  function solve() {
+    $('#message').textContent='';
+    try {
+      const input=readInput();
+      const n=input.items.length;
+      const results={
+        brute:bruteForce(input.items,input.capacity),
+        greedy:greedy(input.items,input.capacity),
+        dp:dynamicProgramming(input.items,input.capacity),
+        backtracking:backtracking(input.items,input.capacity)
+      };
+      lastInput=input; lastResults=results;
+      renderResult(current);
+      $('#comparison').hidden=false;
+      $('#compareGrid').innerHTML=Object.keys(descriptions).map(k=>`<div class="compare-item"><b>${descriptions[k].title}</b><span>Value: ${results[k].value}<br>Weight: ${results[k].weight} kg<br>Time: ${descriptions[k].time}</span></div>`).join('');
+      $('#comparison').scrollIntoView({behavior:'smooth',block:'nearest'});
+    } catch(err) {
+      $('#message').textContent=err.message;
+      $('#comparison').hidden=true;
+      $('#result').innerHTML=`<div class="empty">Please correct the input to calculate the results.</div>`;
+    }
+  }
+  $('#solve').addEventListener('click',solve);
+  $$('.tab').forEach(b=>b.addEventListener('click',()=>renderResult(b.dataset.algo)));
+  // Calculate the example immediately so the page is useful on first opening.
+  solve();
+</script>
 </body>
 </html>
